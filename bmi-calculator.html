@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>BMI Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">BMI Calculator</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Back to Portfolio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2>Calculate Your BMI</h2>
+            <form id="bmi-form">
+                <div class="input-group">
+                    <label for="weight">Weight (kg):</label>
+                    <input type="number" id="weight" required>
+                </div>
+                <div class="input-group">
+                    <label for="height">Height (m):</label>
+                    <input type="number" id="height" step="0.01" required>
+                </div>
+                <button type="submit">Calculate BMI</button>
+            </form>
+
+            <div id="result" class="result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("bmi-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const weight = parseFloat(document.getElementById("weight").value);
+            const height = parseFloat(document.getElementById("height").value);
+            const bmi = weight / (height * height);
+            const result = document.getElementById("result");
+
+            result.textContent = `Your BMI is: ${bmi.toFixed(2)}`;
+
+            if (bmi < 18.5) {
+                result.textContent += " (Underweight)";
+            } else if (bmi < 24.9) {
+                result.textContent += " (Normal weight)";
+            } else if (bmi < 29.9) {
+                result.textContent += " (Overweight)";
+            } else {
+                result.textContent += " (Obesity)";
+            }
+        });
+    </script>
+</body>
+</html>
